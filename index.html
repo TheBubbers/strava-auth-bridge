@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Strava Auth Redirect</title>
+  </head>
+  <body>
+    <script>
+      // Preserve query params (?code=...&scope=...)
+      const params = window.location.search;
+
+      // Redirect into your app
+      window.location.href = "sdai://auth/strava" + params;
+    </script>
+
+    <p>Redirecting back to app...</p>
+  </body>
+</html>
