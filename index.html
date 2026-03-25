@@ -2,16 +2,26 @@
 <html>
   <head>
     <title>Strava Auth Redirect</title>
+    <script>
+      const params = window.location.search;
+      const appUrl = "sdai://auth/strava" + params;
+
+      function openApp() {
+        window.location.href = appUrl;
+      }
+
+      window.onload = () => {
+        // Try auto redirect (may fail silently)
+        openApp();
+      };
+    </script>
   </head>
   <body>
-    <script>
-      // Preserve query params (?code=...&scope=...)
-      const params = window.location.search;
+    <h2>Finish connecting to Strava</h2>
+    <p>If you are not redirected automatically, tap below:</p>
 
-      // Redirect into your app
-      window.location.href = "sdai://auth/strava" + params;
-    </script>
-
-    <p>Redirecting back to app...</p>
+    <button onclick="openApp()" style="font-size:20px;padding:10px;">
+      Continue to App
+    </button>
   </body>
 </html>
